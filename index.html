@@ -30,6 +30,30 @@ a:hover{text-decoration:underline}
 .ctl button.next{background:#FF5A1F}
 .ctl button:disabled{opacity:.35;cursor:default}
 .ctl button:focus-visible,.track:focus-visible{outline:2px solid #121212;outline-offset:2px}
+@media (max-width:720px){nav .no,.wide-only{display:none!important}nav{column-gap:14px!important}.ctl{gap:8px!important}.ctl .cnt{min-width:0!important}}
+.who{display:flex;align-items:center;gap:14px;align-self:flex-start;font-size:15px;line-height:1.4;color:#55555C}
+.who b{font-size:18px;font-weight:600;color:#121212}
+.who:focus-visible{outline:2px solid #121212;outline-offset:4px}
+.ava{flex:none;width:76px;height:76px;border:1px solid #121212;overflow:hidden}
+.ava img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.5);transform-origin:50% 12%}
+.hero{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:flex-end}
+.stats{flex:0 1 330px;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}
+.stats div{display:flex;flex-direction:column-reverse;border-top:1px solid #121212;padding-top:8px}
+.stats dt{font-size:14px;color:#55555C}
+.stats dd{margin:0;font-weight:600;font-size:30px;line-height:1.15}
+.sub{margin:16px 0 -8px;font-size:22px;font-weight:600}
+.cases,.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case,.prices>div{border:1px solid #121212;background:#FBFAF7;padding:20px}
+.case .no{font:12px/1.5 'IBM Plex Mono',monospace;color:#55555C}
+.case h4{margin:4px 0 16px;font-size:18px;line-height:1.3}
+.case dl{margin:0;display:grid;gap:12px;font-size:15px}
+.case dt{font:12px/1.6 'IBM Plex Mono',monospace;color:#55555C}
+.case dd{margin:0}
+.prices h3{margin:0;font-size:16px;font-weight:500}
+.prices .sum{margin:8px 0;font-size:32px;line-height:1.15;font-weight:600}
+.prices p{margin:0;color:#55555C}
+.prices .sum{color:#121212}
+@media (max-width:860px){.cases,.prices{grid-template-columns:minmax(0,1fr);gap:16px}.stats{flex-basis:100%;gap:6px 20px}.stats div{flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:7px;padding-top:4px}.stats dd{font-size:18px}.stats dt{font-size:13px}}
 .car{position:relative;container-type:inline-size}
 /* Работы: у всех видео одна высота --h, ширина карточки зависит от формата.
    Формат задаётся классом: без класса 9:16, r45 = 4:5, wide = 16:9 */
@@ -75,17 +99,166 @@ a:hover{text-decoration:underline}
 <header style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 20px 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; border-bottom: 1px solid #121212">
 <div style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.04em">FIJI / ВИДЕОМОНТАЖ</div>
 <nav style="display: flex; flex-wrap: wrap; gap: 4px 24px; font-family: 'IBM Plex Mono', monospace; font-size: 14px">
-<a href="#works" style="min-height: 44px; display: inline-flex; align-items: center">01 Работы</a>
-<a href="#process" style="min-height: 44px; display: inline-flex; align-items: center">02 Процесс</a>
-<a href="#contact" style="min-height: 44px; display: inline-flex; align-items: center">03 Контакты</a>
+<a href="#works" style="min-height: 44px; display: inline-flex; align-items: center"><span class="no">01&nbsp;</span>Работы</a>
+<a href="#about" style="min-height: 44px; display: inline-flex; align-items: center"><span class="no">02&nbsp;</span>Обо мне</a>
+<a href="#process" style="min-height: 44px; display: inline-flex; align-items: center"><span class="no">03&nbsp;</span>Процесс</a>
+<a href="#price" style="min-height: 44px; display: inline-flex; align-items: center"><span class="no">04&nbsp;</span>Цены</a>
+<a href="#contact" style="min-height: 44px; display: inline-flex; align-items: center"><span class="no">05&nbsp;</span>Контакты</a>
 </nav>
 </header>
 
-<section style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 64px 16px 48px; display: flex; flex-direction: column; gap: 48px">
-<div style="display: flex; flex-direction: column; gap: 20px; max-width: 900px">
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #55555C">00 / ВВЕДЕНИЕ</div>
-<h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 5.5vw, 64px); line-height: 1.05; letter-spacing: -0.02em">Превращаю сырой материал в чёткую структуру.</h1>
-<p style="margin: 0; font-size: 18px; color: #55555C; max-width: 640px">Делаю рекламные ролики, клипы, ютуб-шоу, онлайн-занятия, Reels</p>
+<section style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 40px 16px 8px; display: flex; flex-direction: column; gap: 48px">
+<div class="hero">
+<div style="display: flex; flex-direction: column; gap: 20px; flex: 1 1 560px; min-width: 0">
+<a class="who" href="#about">
+<span class="ava"><img src="photo_2026-11-02_22-39-12.jpg" alt=""></span>
+<span><b>Fiji</b><br>Режиссёр монтажа, моушен-дизайнер</span>
+</a>
+<h1 style="margin: 0; font-weight: 600; font-size: clamp(34px, 5.5vw, 64px); line-height: 1.05; letter-spacing: -0.02em">Монтирую рекламу и&nbsp;Reels</h1>
+<p style="margin: 0; font-size: 18px; color: #55555C; max-width: 640px">Превращаю сырой материал в чёткую структуру. Делаю также ютуб-шоу, клипы, онлайн-занятия и 2D Motion.</p>
+</div>
+<dl class="stats">
+<div><dt>лет в монтаже</dt><dd>5+</dd></div>
+<div><dt>Reels</dt><dd>3000+</dd></div>
+<div><dt>онлайн-занятий</dt><dd>500+</dd></div>
+<div><dt>крупных проектов</dt><dd>20+</dd></div>
+</dl>
+</div>
+</section>
+
+<section id="works" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 32px 16px 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">01</span>
+<h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Работы</h2>
+<span class="wide-only" style="font-size: 15px; color: #55555C">У каждой: клиент, задача, моя роль, инструменты.</span>
+<div class="src" role="group" aria-label="Где смотреть видео" style="align-self: center; display: none; align-items: center; gap: 10px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #55555C">ПЛЕЕР</span>
+<div style="display: flex; border: 1px solid #121212"><button type="button" data-src="vk" aria-pressed="true">VK Видео</button><button type="button" data-src="yt" aria-pressed="false">YouTube</button></div>
+</div>
+<div class="ctl" style="margin-left: auto; align-self: center; display: flex; align-items: center; gap: 12px">
+<span class="cnt" aria-live="polite" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; min-width: 84px; text-align: right"></span>
+<button type="button" class="prev" aria-label="Назад: работы"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true" style="transform: scaleX(-1)"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="#121212" stroke-width="1.5"/></svg></button>
+<button type="button" class="next" aria-label="Вперёд: работы"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="#121212" stroke-width="1.5"/></svg></button>
+</div>
+</div>
+
+<div class="track" tabindex="0" role="region" aria-label="Работы">
+
+<article class="slide work wide">
+<div class="hd"><span>W-01</span><span>Реклама · 16:9</span></div>
+<div class="vp" data-yt="hxRhh_FEDlY" data-vk="456239020" data-title="Truvor — бренд школьной формы"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Truvor — бренд школьной формы</dd>
+<dt>Клиент</dt><dd>Truvor</dd>
+<dt>Задача</dt><dd>Показать новую коллекцию школьной одежды</dd>
+<dt>Моя роль</dt><dd>Монтаж</dd>
+<dt>Инструменты</dt><dd>Premiere Pro</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-02</span><span>9:16</span></div>
+<div class="vp" data-yt="G0zIhQDVfU4" data-vk="456239018" data-title="Ролик про нейросети"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Ролик про нейросети</dd>
+<dt>Клиент</dt><dd>SMM-специалист</dd>
+<dt>Задача</dt><dd>Показать экспертность в работе с нейросетями и продвинуть услуги</dd>
+<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
+<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-03</span><span>9:16</span></div>
+<div class="vp" data-yt="RHhXCW8kMlA" data-vk="" data-title="Обложка The Economist 2027"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Обложка The Economist 2027</dd>
+<dt>Клиент</dt><dd>SMM-специалист</dd>
+<dt>Задача</dt><dd>Сделать обзор новости про обложку The Economist 2027</dd>
+<dt>Моя роль</dt><dd>Монтаж, анимация, цвет, звук</dd>
+<dt>Инструменты</dt><dd>Premiere Pro, After Effects, Claude</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-04</span><span>Реклама · 9:16</span></div>
+<div class="vp" data-yt="H3gF9DksS4g" data-vk="456239017" data-title="Фешн"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Фешн</dd>
+<dt>Клиент</dt><dd>Бренд одежды</dd>
+<dt>Задача</dt><dd>Рассказать историю клиента бренда и показать одежду</dd>
+<dt>Моя роль</dt><dd>Монтаж, звук</dd>
+<dt>Инструменты</dt><dd>Premiere Pro</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-05</span><span>9:16</span></div>
+<div class="vp" data-yt="w_JSXOZ08SM" data-vk="456239021" data-title="Ремонт"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Ремонт</dd>
+<dt>Клиент</dt><dd>Компания, которая продаёт строительные инструменты</dd>
+<dt>Задача</dt><dd>Обыграть сцену динамичным монтажом и субтитрами</dd>
+<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
+<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-06</span><span>9:16</span></div>
+<div class="vp" data-yt="UkzrgNumBxM" data-vk="456239023" data-title="Анимация"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Анимация</dd>
+<dt>Клиент</dt><dd>Ресторан</dd>
+<dt>Задача</dt><dd>Необычно показать блюда из меню</dd>
+<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
+<dt>Инструменты</dt><dd>After Effects</dd>
+</dl>
+</article>
+
+<article class="slide work r45">
+<div class="hd"><span>W-07</span><span>4:5</span></div>
+<div class="vp" data-yt="OgLwim2Y2bs" data-vk="456239024" data-title="Бэкстейдж"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Бэкстейдж</dd>
+<dt>Клиент</dt><dd>Фотограф</dd>
+<dt>Задача</dt><dd>Показать рабочий процесс на творческой съёмке</dd>
+<dt>Моя роль</dt><dd>Монтаж</dd>
+<dt>Инструменты</dt><dd>Premiere Pro</dd>
+</dl>
+</article>
+
+<article class="slide work">
+<div class="hd"><span>W-08</span><span>9:16</span></div>
+<div class="vp" data-yt="A-bGe_ZKeUE" data-vk="456239022" data-title="Intro"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Intro</dd>
+<dt>Клиент</dt><dd>SMM-специалист</dd>
+<dt>Задача</dt><dd>Сделать вовлекающее интро</dd>
+<dt>Моя роль</dt><dd>Монтаж, анимация, цвет, звук</dd>
+<dt>Инструменты</dt><dd>After Effects</dd>
+</dl>
+</article>
+
+<article class="slide work wide">
+<div class="hd"><span>W-09</span><span>16:9</span></div>
+<div class="vp" data-yt="6rwBpsOtIJY" data-vk="456239019" data-title="Свадьба"></div>
+<dl>
+<dt>Проект</dt><dd class="nm">Свадьба</dd>
+<dt>Клиент</dt><dd>Молодожёны</dd>
+<dt>Задача</dt><dd>Передать праздник таким, каким он был, с пожеланиями друзей и родных</dd>
+<dt>Моя роль</dt><dd>Монтаж, звук</dd>
+<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
+</dl>
+</article>
+
+</div>
+</section>
+
+<section id="about" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 48px 16px 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">02</span>
+<h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Обо мне</h2>
 </div>
 
 <article style="border: 1px solid #121212; background: #FBFAF7; display: flex; flex-direction: column">
@@ -102,9 +275,8 @@ a:hover{text-decoration:underline}
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 16px">
-<div style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #55555C">О СЕБЕ</div>
-<p style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.35">Привет, я Fiji. Монтирую рекламу, клипы, ютуб-шоу, онлайн-занятия и Reels.</p>
-<p style="margin: 0">Люблю, когда в проекте порядок: понятно, что на входе и что на выходе, и есть чёткая структура.</p>
+<p style="margin: 0; font-weight: 600; font-size: 20px; line-height: 1.35">Привет, я Fiji. Больше 5 лет монтирую рекламу, клипы, ютуб-шоу, онлайн-занятия и Reels.</p>
+<p style="margin: 0">Люблю, когда в проекте порядок: понятно, что на входе и что на выходе, и есть чёткая структура. Заказчики чаще всего хвалят за честность, ответственность и дотошность.</p>
 <p style="margin: 0">Иногда снимаю сам. Напишите, что нужно сделать, и мы с вами можем составить план работы.</p>
 </div>
 <div style="border-top: 1px solid #121212; padding-top: 16px; display: flex; flex-direction: column; gap: 12px">
@@ -121,131 +293,42 @@ a:hover{text-decoration:underline}
 </div>
 </div>
 </article>
-</section>
-
-<section id="works" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 48px 16px 48px; display: flex; flex-direction: column; gap: 32px">
-<div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">01</span>
-<h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Работы</h2>
-<span style="font-size: 15px; color: #55555C">У каждой: задача, моя роль, инструменты.</span>
-<div class="src" role="group" aria-label="Где смотреть видео" style="align-self: center; display: none; align-items: center; gap: 10px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #55555C">ПЛЕЕР</span>
-<div style="display: flex; border: 1px solid #121212"><button type="button" data-src="vk" aria-pressed="true">VK Видео</button><button type="button" data-src="yt" aria-pressed="false">YouTube</button></div>
-</div>
-<div class="ctl" style="margin-left: auto; align-self: center; display: flex; align-items: center; gap: 12px">
-<span class="cnt" aria-live="polite" style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; min-width: 84px; text-align: right"></span>
-<button type="button" class="prev" aria-label="Назад: работы"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true" style="transform: scaleX(-1)"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="#121212" stroke-width="1.5"/></svg></button>
-<button type="button" class="next" aria-label="Вперёд: работы"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 6h18M13 1l5 5-5 5" fill="none" stroke="#121212" stroke-width="1.5"/></svg></button>
-</div>
-</div>
-
-<div class="track" tabindex="0" role="region" aria-label="Работы">
-
-<article class="slide work wide">
-<div class="hd"><span>W-01</span><span>16:9</span></div>
-<div class="vp" data-yt="6rwBpsOtIJY" data-vk="456239019" data-title="Свадьба"></div>
+<h3 class="sub">Как я решал задачи</h3>
+<div class="cases">
+<article class="case">
+<div class="no">W-01</div>
+<h4>Truvor — бренд школьной формы</h4>
 <dl>
-<dt>Проект</dt><dd class="nm">Свадьба</dd>
-<dt>Задача</dt><dd>Сторителлинг дня свадьбы с упором на пожелания гостей</dd>
-<dt>Моя роль</dt><dd>Монтаж, звук</dd>
-<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
+<div><dt>Зачем</dt><dd>Показать новую коллекцию одежды.</dd></div>
+<div><dt>Исходники</dt><dd>Сырые файлы в RAW. Их нужно было собрать в единую историю. Цветокоррекцию делал другой специалист.</dd></div>
+<div><dt>Решение</dt><dd>Работал по чёткому ТЗ. Моей частью был ритм повествования.</dd></div>
 </dl>
 </article>
-
-<article class="slide work">
-<div class="hd"><span>W-02</span><span>9:16</span></div>
-<div class="vp" data-yt="G0zIhQDVfU4" data-vk="456239018" data-title="AI"></div>
+<article class="case">
+<div class="no">W-02</div>
+<h4>Ролик про нейросети</h4>
 <dl>
-<dt>Проект</dt><dd class="nm">AI</dd>
-<dt>Задача</dt><dd>Показать экспертность заказчика в работе с нейросетями</dd>
-<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
-<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
+<div><dt>Зачем</dt><dd>SMM-специалисту нужно было продвинуть свои услуги.</dd></div>
+<div><dt>Исходники</dt><dd>Большую часть дал заказчик, остальное доработали в процессе.</dd></div>
+<div><dt>Решение</dt><dd>Ритм и графика: динамично, но при этом легко и просто.</dd></div>
+<div><dt>Результат</dt><dd>С ролика пришли заявки, после него ко мне обращались ещё не раз.</dd></div>
 </dl>
 </article>
-
-<article class="slide work">
-<div class="hd"><span>W-03</span><span>9:16</span></div>
-<div class="vp" data-yt="UkzrgNumBxM" data-vk="456239023" data-title="Анимация"></div>
+<article class="case">
+<div class="no">W-03</div>
+<h4>Обложка The Economist 2027</h4>
 <dl>
-<dt>Проект</dt><dd class="nm">Анимация</dd>
-<dt>Задача</dt><dd>Необычно показать блюдо из меню</dd>
-<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
-<dt>Инструменты</dt><dd>After Effects</dd>
+<div><dt>Зачем</dt><dd>Рассказать новость про обложку журнала.</dd></div>
+<div><dt>Исходники</dt><dd>Только говорящая голова и сама обложка.</dd></div>
+<div><dt>Решение</dt><dd>Всю подачу придумал сам: монтаж, 2D-анимацию, звуки и переходы.</dd></div>
 </dl>
 </article>
-
-<article class="slide work">
-<div class="hd"><span>W-04</span><span>9:16</span></div>
-<div class="vp" data-yt="w_JSXOZ08SM" data-vk="456239021" data-title="Ремонт"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Ремонт</dd>
-<dt>Задача</dt><dd>Динамичный монтаж</dd>
-<dt>Моя роль</dt><dd>Монтаж, цвет, звук</dd>
-<dt>Инструменты</dt><dd>Premiere Pro, After Effects</dd>
-</dl>
-</article>
-
-<article class="slide work wide">
-<div class="hd"><span>W-05</span><span>16:9</span></div>
-<div class="vp" data-yt="hxRhh_FEDlY" data-vk="456239020" data-title="Truvor — бренд школьной формы"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Truvor — бренд школьной формы</dd>
-<dt>Задача</dt><dd>Обзор новой коллекции школьной одежды</dd>
-<dt>Моя роль</dt><dd>Монтаж</dd>
-<dt>Инструменты</dt><dd>Premiere Pro</dd>
-</dl>
-</article>
-
-<article class="slide work r45">
-<div class="hd"><span>W-06</span><span>4:5</span></div>
-<div class="vp" data-yt="OgLwim2Y2bs" data-vk="456239024" data-title="Бэкстейдж"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Бэкстейдж</dd>
-<dt>Задача</dt><dd>Бэкстейдж творческой съёмки фотографа</dd>
-<dt>Моя роль</dt><dd>Монтаж</dd>
-<dt>Инструменты</dt><dd>Premiere Pro</dd>
-</dl>
-</article>
-
-<article class="slide work">
-<div class="hd"><span>W-07</span><span>9:16</span></div>
-<div class="vp" data-yt="H3gF9DksS4g" data-vk="456239017" data-title="Фешн"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Фешн</dd>
-<dt>Задача</dt><dd>Понятная история, в которой раскрыта новая куртка из коллекции бренда</dd>
-<dt>Моя роль</dt><dd>Монтаж, звук</dd>
-<dt>Инструменты</dt><dd>Premiere Pro</dd>
-</dl>
-</article>
-
-<article class="slide work">
-<div class="hd"><span>W-08</span><span>9:16</span></div>
-<div class="vp" data-yt="A-bGe_ZKeUE" data-vk="456239022" data-title="Intro"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Intro</dd>
-<dt>Задача</dt><dd>Вовлекающее интро</dd>
-<dt>Моя роль</dt><dd>Монтаж, анимация, цвет, звук</dd>
-<dt>Инструменты</dt><dd>After Effects</dd>
-</dl>
-</article>
-
-<article class="slide work">
-<div class="hd"><span>W-09</span><span>9:16</span></div>
-<div class="vp" data-yt="RHhXCW8kMlA" data-vk="" data-title="Обложка The Economist 2027"></div>
-<dl>
-<dt>Проект</dt><dd class="nm">Обложка The Economist 2027</dd>
-<dt>Задача</dt><dd>Обзор новой обложки The Economist</dd>
-<dt>Моя роль</dt><dd>Монтаж, анимация, цвет, звук</dd>
-<dt>Инструменты</dt><dd>Premiere Pro, After Effects, Claude</dd>
-</dl>
-</article>
-
 </div>
 </section>
 
 <section id="process" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 48px 16px 48px; display: flex; flex-direction: column; gap: 32px">
 <div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">02</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">03</span>
 <h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Как устроена работа</h2>
 <span style="font-size: 15px; color: #55555C">Каждый шаг берёт на вход результат предыдущего, поэтому ничего не теряется.</span>
 <div class="ctl" style="margin-left: auto; align-self: center; display: flex; align-items: center; gap: 12px">
@@ -349,9 +432,22 @@ a:hover{text-decoration:underline}
 </div>
 </section>
 
+<section id="price" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 48px 16px 48px; display: flex; flex-direction: column; gap: 32px">
+<div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">04</span>
+<h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Цены и сроки</h2>
+<span style="font-size: 15px; color: #55555C">Точную цену и срок назову, когда увижу задачу и исходники.</span>
+</div>
+<div class="prices">
+<div><h3>Reels</h3><p class="sum">от 2&nbsp;500&nbsp;₽</p><p>Отдаю в течение дня, сам монтаж от 2 часов</p></div>
+<div><h3>Длинные видео</h3><p class="sum">от 10&nbsp;000&nbsp;₽</p><p>Готовый ролик от 2 дней</p></div>
+<div><h3>Правки</h3><p class="sum">2 пакета</p><p>Уже входят в цену</p></div>
+</div>
+</section>
+
 <section id="contact" style="width: 100%; max-width: 1280px; box-sizing: border-box; padding: 48px 16px 64px; display: flex; flex-direction: column; gap: 32px">
 <div style="border-top: 2px solid #121212; padding-top: 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">03</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px">05</span>
 <h2 style="margin: 0; font-weight: 600; font-size: 32px; letter-spacing: -0.01em">Контакты</h2>
 </div>
 
@@ -451,7 +547,7 @@ return src==='yt'
 function facade(b){
 b.classList.remove('on');
 b.innerHTML='<button type="button" aria-label="Смотреть: '+b.dataset.title+'">'
-+'<img src="covers/'+b.dataset.yt+'.jpg" alt="" loading="lazy">'
++'<img src="covers/'+b.dataset.yt+'.jpg" alt="" loading="'+(boxes.indexOf(b)<2?'eager':'lazy')+'">'
 +'<span class="pl"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>'
 +(VK_ON?'<span class="lb">'+(src==='yt'?'YOUTUBE':'VK ВИДЕО')+'</span>':'')+'</button>';
 var im=b.querySelector('img'), low='https://i.ytimg.com/vi/'+b.dataset.yt+'/hqdefault.jpg';
